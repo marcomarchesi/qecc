@@ -1,0 +1,6 @@
+name = "qecc-cert"
+version = "0.1.0"
+defaultTargets = ["QeccCert"]
+
+[[lean_lib]]
+name = "QeccCert"

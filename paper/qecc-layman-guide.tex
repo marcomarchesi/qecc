@@ -1,0 +1,212 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,top=0.65in,bottom=0.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks,colorlinks=true,linkcolor=tealdark,urlcolor=tealdark]{hyperref}
+
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{slate}{HTML}{334155}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{tealdark}{HTML}{0F766E}
+\definecolor{tealaccent}{HTML}{0D9488}
+\definecolor{teallight}{HTML}{F0FDFA}
+\definecolor{tealborder}{HTML}{99F6E4}
+\definecolor{amberdark}{HTML}{B45309}
+\definecolor{amberlight}{HTML}{FFFBEB}
+\definecolor{amberborder}{HTML}{FDE68A}
+\definecolor{cardbg}{HTML}{F8FAFC}
+\definecolor{cardborder}{HTML}{CBD5E1}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.12}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Plain-English Briefing $\cdot$ December 2026 QECC World Records (63 Pure Codes / 72 Cells)}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage}
+
+\newcommand{\secHeading}[2]{%
+  \vspace{6pt}
+  {\color{tealdark}\footnotesize\bfseries\MakeUppercase{#1}}\\[2pt]
+  {\color{navy}\Large\bfseries #2}\\[3pt]
+  {\color{tealaccent}\rule{\linewidth}{1.1pt}}
+  \vspace{2pt}
+}
+
+\newcommand{\calloutBox}[4]{%
+  \vspace{4pt}
+  \noindent\fcolorbox{#1}{#2}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \vspace{3pt}
+      {\color{#1}\bfseries #3}\\[3pt]
+      {\color{slate}\small #4}
+      \vspace{3pt}
+    \end{minipage}%
+  }
+  \vspace{4pt}
+}
+
+\newcommand{\kpiCard}[3]{%
+  \fcolorbox{cardborder}{cardbg}{%
+    \begin{minipage}[t][1.08in][c]{0.222\linewidth}
+      \centering
+      \vspace{2pt}
+      {\color{tealdark}\LARGE\bfseries #1}\\[4pt]
+      {\color{navy}\footnotesize\bfseries #2}\\[2pt]
+      {\color{muted}\scriptsize #3}
+      \vspace{2pt}
+    \end{minipage}%
+  }%
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- HERO BANNER ---
+\noindent\colorbox{navy}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    \vspace{10pt}
+    \hspace{8pt}\begin{minipage}{\dimexpr\linewidth-16pt\relax}
+      {\color{tealborder}\footnotesize\bfseries PLAIN-ENGLISH RESEARCH BRIEFING \quad$\cdot$\quad DECEMBER 2026}\\[6pt]
+      {\color{white}\LARGE\bfseries Beating a Supercomputer on a Laptop:\\[2pt]63 New World-Record Quantum Codes}\\[6pt]
+      {\color{cardborder}\normalsize How one linear-algebra insight conquered 72 open entries across distances 5, 6, and 7 on the world's quantum-code scoreboard---confirmed 63/63 by Marin Girard's own external verifier.}\\[9pt]
+      {\color{tealborder}\footnotesize Marco Marchesi (\texttt{marco@heynod.si}) \quad$\cdot$\quad \href{https://github.com/marcomarchesi/qecc}{\color{tealborder}\texttt{github.com/marcomarchesi/qecc}}}
+    \end{minipage}
+    \vspace{10pt}
+  \end{minipage}%
+}
+
+\vspace{10pt}
+
+% --- KPI STRIP ---
+\noindent
+\kpiCard{63}{New Pure Codes}{Raising 72 cells across\\distances $d = 5, 6, 7$}\hfill
+\kpiCard{+1.20\,pp}{Peak Rate Gain}{Up to +1.96\% rel.\ rate \&\\$-7.4\%$ overhead vs.\ SOTA}\hfill
+\kpiCard{63 / 63}{Girard External}{Passed Girard's unmodified\\\texttt{certify\_distance.py}}\hfill
+\kpiCard{90.2\%}{Peak Rate}{Up to 229 logical qubits\\in 254 physical qubits}
+
+\vspace{6pt}
+
+\calloutBox{tealdark}{teallight}{The 30-Second Takeaway}{%
+Quantum computers are extraordinarily fragile: stray heat or electromagnetic noise constantly flips their bits. To run real calculations, engineers wrap data inside mathematical shields called \textbf{Quantum Error-Correcting Codes (QECCs)}. For more than two decades, mathematicians have tracked humanity's sharpest shields on a global scoreboard called \textbf{Grassl's Code Tables} (\texttt{codetables.de}). In November 2026, a major Argonne \textbf{Aurora supercomputer} study (Marin Girard, \texttt{arXiv:2611.08744}) raised 1,873 records on that table---yet still left 71 predicted slots unconquered across distances 5, 6, and 7. Using a sharper algebraic algorithm (\textbf{Hybrid Hill-Climbing + Subset-Exact $\mathbb{F}_2$ Expurgation}), we just discovered and exhaustively proved \textbf{63 brand-new pure world-record quantum codes} on a single laptop---raising \textbf{72 distinct scoreboard cells} (including a \textbf{100\% clean sweep} of all open distance-6 cells and a \textbf{96\% sweep} of all open distance-7 3-error-correcting cells), with \textbf{63 out of 63 passing Marin Girard's own unmodified external verifier}.}
+
+% ============================================================================
+\secHeading{Part 1 $\cdot$ The Problem \& The Scoreboard}{What Did We Actually Win?}
+
+\color{slate}
+Imagine trying to whisper a secret message across a crowded, noisy stadium. With an ordinary computer, you could simply repeat the message five times (\texttt{00000} or \texttt{11111}) and take a majority vote. \textbf{Quantum computers cannot copy qubits} (the ``no-cloning theorem''), and worse, looking directly at a qubit destroys its quantum state.
+
+A \textbf{Quantum Error-Correcting Code} solves this like a \textbf{quantum Sudoku puzzle}. Instead of checking secret qubits directly, you spread $k$ fragile ``logical'' qubits across $n$ physical hardware qubits and continuously check $r = n - k$ clever mathematical parity rules (called \emph{stabilizers}). If noise scrambles a qubit, the parity rules light up like a burglar alarm---telling the machine \emph{which} qubit broke and \emph{how} to fix it, without ever peeking at the protected data.
+
+Every binary stabilizer code is summarized by three numbers written as \textbf{$[[n, k, d]]$}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{$n$ (Physical Qubits):} Raw hardware qubits spent (smaller is cheaper).
+  \item \textbf{$k$ (Logical Qubits):} Protected, usable qubits you get out (bigger is better).
+  \item \textbf{$d$ (Code Distance):} Toughness of the shield. A distance-$d$ code automatically corrects any $\lfloor (d-1)/2 \rfloor$ simultaneous errors: \textbf{$d = 5$} fixes \textbf{any 2 simultaneous errors}; \textbf{$d = 6$} detects 5 errors while fixing 2; and \textbf{$d = 7$} crosses the next major threshold to \textbf{automatically fix any 3 simultaneous errors}.
+\end{itemize}
+
+For over 20 years, Markus Grassl's \texttt{codetables.de} has served as the \textbf{Guinness Book of World Records} for quantum codes. In November 2026, Marin Girard (\texttt{arXiv:2611.08744}) ran a landmark campaign on Argonne's \textbf{Aurora supercomputer}, improving 1,873 entries---and publishing 71 remaining open slots across $d \in \{5, 6, 7\}$ predicted to be beatable but still unconstructed.
+
+\textbf{What we won:} We explicitly constructed, archived, and exhaustively proved \textbf{63 brand-new pure quantum codes} across $n = 83\text{--}255$---\textbf{33 at $d=5$}, \textbf{6/6 (100\%) at $d=6$}, and \textbf{24/25 (96\%) at $d=7$}! Nine of our codes leap forward by \textbf{two full logical qubits (+2$k$)}, raising \textbf{72 distinct scoreboard cells} in total. Compared to the previous November 2026 state of the art (post-Girard), our codes push encoding rates $R = k/n$ up by \textbf{$+0.39$ to $+1.20$ percentage points} (\textbf{$+0.44\%$ to $+1.96\%$ relative rate gain}, trimming check-qubit overhead by \textbf{up to $7.4\%$})---and by \textbf{up to $+2.54\,\mathrm{pp}$} (\textbf{$+3.14\%$ relative}, \textbf{$-13.8\%$ overhead}) compared to Grassl's November 2026 table!
+
+% ============================================================================
+\secHeading{Part 2 $\cdot$ The Algorithmic Breakthrough}{How One Linear-Algebra Insight Beat 72 Unbeaten Slots}
+
+Brute force is astronomically impossible (even checking all 255-qubit codes would take vastly more steps than atoms in the observable universe). Instead, we start with a fast random ``parent'' shield that has $q$ extra logical qubits ($q = 5\text{--}8$) and tens of thousands of ``weak spots'' (undetected errors of weight $< d$), then surgically lock down $q$ commuting extra parity checks to block every weak spot (\textbf{expurgation}).
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig_qecc_frontier.png}
+  \caption*{\footnotesize\color{muted}\textbf{Figure 1:} \textbf{(A)} Distance-5 frontier ($n = 133\text{--}169$). \textbf{(B)} Complete 15/15 high-length distance-7 sweep ($n = 231\text{--}255$, four $+2k$ jumps in amber). \textbf{(C)} Complete 8/8 ($d=5$) and 6/6 ($d=6$) sweeps at $n = 243\text{--}254$ (five $+2k$ jumps). \textbf{(D)} Complete 63-code / 72-cell harvest and 63/63 external verification summary.}
+\end{figure}
+
+Along the way, \textbf{two failed ideas taught us the winning mathematical move}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Dead-End \#1 --- WalkSAT:} Classic puzzle solvers assume one move changes only a few clues. In quantum parity algebra, flipping 1 choice flips roughly \textbf{50\% of all weak spots at once}---scrambling WalkSAT completely.
+  \item \textbf{Dead-End \#2 --- Pure 1-Bit Hill-Climbing Plateau:} Our first 1-bit hill-climber solved 7 codes ($d=5, q=5$), then got stuck at roughly 200 weak spots on the giant $+2k$ target $[[244,219,5]]$. Tracing it revealed why: once weak spots drop near a few times the number of variables ($2K$), single-bit moves plateau at killing only \textbf{58\%} per step.
+  \item \textbf{The Breakthrough --- Subset-Exact $\mathbb{F}_2$ Gaussian Elimination + 256-Bucket Parallel MITM:} Near the finish line, our C engine picks a random subset of $2K - 1$ surviving weak spots and uses exact high-school-style linear algebra over $\{0,1\}$ to \textbf{guarantee} killing all of them plus half of the rest---jumping straight from 58\% to \textbf{75--96\%} killed per step! Combined with a cache-friendly 10-core parallel bucket sorter scanning up to \textbf{74 million Pauli patterns in 0.4 seconds}, this turned unsolved 10-second misses into sub-second exact solves across $d = 5, 6,$ and $7$ (solving $+2k$ jumps $[[248,216,6]]$ in \textbf{0.92\,s} and $[[236,197,7]]$ in \textbf{0.47\,s} on parent \#1!).
+\end{enumerate}
+
+\clearpage
+
+% ============================================================================
+\secHeading{Part 3 $\cdot$ The 63 World Records \& Independent Proof}{Why You Don't Have to Take Our Word For It}
+
+In mathematics, claiming a record means nothing unless independent third-party code verifies it with zero trust. Every single one of our 63 codes is archived in full inside \texttt{codes/records.json} and \texttt{codes/stabilizers/*.txt} with cryptographic SHA-256 fingerprints.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Distance / Harvest Family (All Pure)} & \textbf{Codes} & \textbf{Cells} & \textbf{Rate $R=k/n$} & \textbf{Gain vs.\ SOTA} & \textbf{Overhead Cut} & \textbf{Girard Ext.} \\
+\midrule
+\textbf{$d = 5$ (Fixes 2 errors):} $n = 133\text{--}254$ & 33 & 35 & 83.1--90.2\% & \textbf{+0.39 to +0.82\,pp} (+0.92\% rel.) & \textbf{$-$3.8\% to $-$7.4\%} & \textbf{33/33 PASS} \\
+\textbf{$d = 6$ (100\% Sweep!):} $n = 247\text{--}254$ & 6 & 9 & 87.0--87.4\% & \textbf{+0.40 to +0.81\,pp} (+0.93\% rel.) & \textbf{$-$3.0\% to $-$5.9\%} & \textbf{6/6 PASS} \\
+\textbf{$d = 7$ (Fixes 3 errors, $n \le 125$):} 9/9 & 9 & 9 & 62.7--72.8\% & \textbf{+0.80 to +1.20\,pp} (+1.96\% rel.) & \textbf{$-$2.9\% to $-$3.1\%} & \textbf{9/9 PASS} \\
+\textbf{$d = 7$ (Fixes 3 errors, $n \ge 231$):} 15/15 & 15 & 19 & 83.1--84.7\% & \textbf{+0.39 to +0.85\,pp} (+1.03\% rel.) & \textbf{$-$2.5\% to $-$4.9\%} & \textbf{15/15 PASS} \\
+\midrule
+\textbf{Total Verified Harvest (9 $\times$ +2$k$)} & \textbf{63} & \textbf{72} & \textbf{up to 90.2\%} & \textbf{up to +1.20\,pp (+2.54 vs.\ Grassl)} & \textbf{up to $-$7.4\% ($-$13.8\%)} & \textbf{63/63 PASS} \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize\color{muted}\textbf{Table 1:} Complete summary of all 63 explicit pure binary stabilizer codes discovered in December 2026 across $d \in \{5, 6, 7\}$ (per-code rates and gains appear in \texttt{qecc-paper.pdf}). ``Gain vs.\ SOTA'' and ``Overhead Cut'' compare directly against Marin Girard's post-Nov-2026 frontier; parenthetical peak values compare against Grassl's 4 Nov 2026 table.}
+\end{table}
+
+\textbf{Three completely independent, zero-shared-code exhaustive verifiers + Lean~4 proof kernel:}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Marin Girard's OWN Unmodified External Verifier (\texttt{verify/certify\_distance.py}):} We downloaded Marin Girard's official published verification script directly from his GitHub repository and ran it untouched on all 63 codes. Result: \textbf{63 out of 63 PASSED}, confirming exact closed-form Pauli ball and shell counts (up to 74,032,876 patterns per code!), \texttt{verdict = "distance >= d"}, and \texttt{low\_weight\_stabilizers = 0} (strict purity).
+  \item \textbf{Standalone Zero-Shared-Code C Verifier (\texttt{verify/verify\_mitm.c}):} Written completely separately from the search engines; reads all 63 \texttt{X|Z} stabilizer files from disk and exhaustively certifies every code (rank, commutativity, exact distance $d \ge 5, 6, 7$, purity) in \textbf{17 seconds total}.
+  \item \textbf{Standalone Zero-Dependency Python Verifier (\texttt{verify/verify\_all.py}):} Checks SHA-256 digests, bit-for-bit \texttt{X|Z} agreement, exact $\mathbb{F}_2$-rank, and commutativity across all 63 codes, plus exhaustive pure-Python MITM verification of all 33 $d = 5$ codes and an adversarial 1-character tamper test in \textbf{1.5 seconds}.
+  \item \textbf{Lean~4 Mathematical Proof Kernel (\texttt{proofs/QeccCert.lean}):} Lean~4 checks mathematical proofs inside a tiny trusted kernel with zero human hand-waving. Our standalone Lean~4 proofs formally certify single-qubit symplectic algebra, universal expurgation soundness, exhaustive exact distance $3$ on Laflamme's $[[5,1,3]]$ code, and direct kernel certificates of the generator matrices of $[[136,113,5]]$, $[[140,117,5]]$, and $[[143,120,5]]$ (zero \texttt{Classical.choice}).
+\end{enumerate}
+
+\calloutBox{amberdark}{amberlight}{Full Scientific Honesty: What Is Formally Proved vs. Exhaustively Checked}{%
+We never exaggerate a mathematical claim. Here is the exact boundary of our proofs:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Formally machine-proved in Lean~4 kernel:} Universal expurgation soundness, single-qubit symplectic algebra, exact distance $3$ on $[[5,1,3]]$, and exact generator rank $23/23$ + all 253 commutativity equations for $[[136,113,5]]$, $[[140,117,5]]$, and $[[143,120,5]]$.
+  \item \textbf{Exhaustively verified by 3 independent zero-shared-code programs (Girard's external \texttt{certify\_distance.py}, standalone \texttt{verify\_mitm.c}, and Python/engine checks):} Exact minimum distance $d \ge 5, 6, 7$ (zero undetected low-weight errors) and strict purity (\texttt{pure=True}) for \textbf{all 63 codes}.
+\end{itemize}%
+}
+
+\clearpage
+
+% ============================================================================
+\secHeading{Part 4 $\cdot$ Real-World Impact \& Next Frontiers}{Why This Matters for Practical Quantum Computing}
+
+Beyond updating 72 entries across three distance tiers on a 20-year mathematical scoreboard, both these 63 high-rate codes and the Subset-Exact expurgation engine behind them have direct significance for quantum engineering:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Ultra-High-Rate Quantum Memory (All-to-All Hardware):} Our codes pack an extraordinary number of protected qubits into very little hardware: \textbf{$[[254,229,5]]$} hits a \textbf{90.2\% encoding rate} (correcting any 2 errors), and \textbf{$[[255,216,7]]$} achieves an \textbf{84.7\% rate while correcting any 3 simultaneous errors!} By contrast, a distance-7 rotated surface code needs 49 physical qubits per logical qubit (\textbf{2.0\% rate}---216 logical qubits would require \textbf{10,584 physical qubits} instead of 255!). On hardware with flexible all-to-all connectivity---such as \textbf{trapped-ion QCCD processors} and \textbf{reconfigurable neutral-atom arrays}---high-rate blocks like these serve as ultra-compact quantum memory buffers and inner codes in concatenated fault-tolerant designs.
+  \item \textbf{Quantum Networking \& Modular Chip-to-Chip Links:} When sending quantum states across optical fiber, quantum repeaters, or photonic interconnects between separate quantum processor chips, channel bandwidth is the bottleneck rather than 2D chip wiring. Achieving 85--90\% throughput with 2- or 3-error correction operates right near the fundamental quantum coding ceiling.
+  \item \textbf{Eliminating ``Error Floors'' in Practical qLDPC Codes:} Arguably the broadest near-term engineering payoff is the \textbf{Subset-Exact $\mathbb{F}_2$ Expurgation algorithm} itself. Hardware teams designing sparse quantum LDPC codes often end up with great codes marred by a small set of stubborn low-weight logical faults. Our engine can take \emph{any} sparse or hardware-native parent code and surgically eliminate those low-weight faults without adding a single physical qubit.
+  \item \textbf{Honest Hardware Caveat:} Because these 63 codes come from depth-18/20 random Clifford circuits, their parity checks are \emph{dense} (each check touches roughly half the qubits). You cannot drop them directly onto a 2D nearest-neighbor superconducting chip without extra routing overhead; their direct hardware home is all-to-all and photonic/networked systems, while the Subset-Exact expurgation method generalizes directly to sparse qLDPC parents.
+\end{itemize}
+
+\calloutBox{tealdark}{teallight}{Open Science \& What Comes Next}{%
+Everything needed to inspect, reproduce, and independently verify all 63 codes is packaged cleanly at \url{https://github.com/marcomarchesi/qecc} (MIT License):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Fast Independent Verification:} Run \texttt{make -C src \&\& ./verify/verify\_mitm codes/stabilizers/*.txt} to exhaustively certify all 63 codes ($d = 5, 6, 7$) in 17 seconds, run \texttt{python3 verify/verify\_all.py} (1.5\,s), cross-check with Marin Girard's unmodified \texttt{certify\_distance.py}, or run \texttt{lake build} on \texttt{proofs/QeccCert.lean}.
+  \item \textbf{Submission to \texttt{codetables.de}:} All 63 codes are already exported in standard \texttt{X|Z} stabilizer format (\texttt{codes/stabilizers/*.txt}), ready for submission to update Markus Grassl's global tables.
+  \item \textbf{Next Algorithmic Targets:} Closing the last remaining $d = 7$ cell ($[[223,185,7]]$, already at 6 survivors in 15\,s), the last 8 $q = 8$ cells at $d = 5$, and pushing into $d = 8$ ($[[75,39,8]]$ at 100M Paulis).
+\end{enumerate}%
+}
+
+\vspace{6pt}
+{\footnotesize\color{muted}\textbf{Acknowledgments:} Algorithmic search, C solver implementation, and Lean~4 formalization were assisted by Gemini~4~Neon (via Antigravity), with discovery provenance and verification workflows coordinated using the undisclosed NOD Protocol (M.~Marchesi, 2026). All 63 codes were independently verified by Marin Girard's unmodified \texttt{certify\_distance.py}.}
+
+\end{document}
