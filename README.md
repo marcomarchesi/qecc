@@ -1,6 +1,10 @@
 # Breaking 72 Records in Grassl's Quantum Code Tables on a Laptop via Subset-Exact Expurgation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25215058.svg)](https://doi.org/10.5281/zenodo.25215058)
+
 **63 new, independently verified pure quantum error-correcting codes** across distances **$d \in \{5, 6, 7\}$** ($n \in [83, 255]$) that raise **72 distinct entries** above both Markus Grassl's 20-year global scoreboard ([`codetables.de`](https://www.codetables.de), snapshot 4 November 2026) and Marin Girard's Argonne Aurora supercomputer release ([`arXiv:2611.08744`](https://arxiv.org/abs/2611.08744), November 2026) — discovered on a single 10-core Apple Silicon laptop and certified **63 / 63 PASS** by Marin Girard's own unmodified external verifier.
+
+> **Preprint (Zenodo DOI):** [10.5281/zenodo.25215058](https://doi.org/10.5281/zenodo.25215058) · **Author:** Marco Marchesi ([marco@heynod.si](mailto:marco@heynod.si))
 
 ---
 
@@ -142,16 +146,18 @@ Algorithmic search, C solver implementation, and Lean 4 formalization were assis
 
 ## Author & Citation
 
-Marco Marchesi (`marco@heynod.si`), December 2026.  
+Marco Marchesi ([marco@heynod.si](mailto:marco@heynod.si)), December 2026.  
 *AI-assisted algorithmic search and formalization (explicitly audited; all codes independently verified).*
 
 ```bibtex
 @misc{marchesi2026qecc,
-  author = {Marchesi, Marco},
-  title  = {Breaking 72 Records in Grassl's Quantum Code Tables on a Laptop via Subset-Exact Expurgation},
-  year   = {2026},
-  month  = dec,
-  url    = {https://github.com/marcomarchesi/qecc},
-  note   = {63 explicit pure distance-5/6/7 binary stabilizer codes verified 63/63 with Girard's certify\_distance.py and Lean 4}
+  author    = {Marchesi, Marco},
+  title     = {Breaking 72 Records in Grassl's Quantum Code Tables on a Laptop via Subset-Exact Expurgation},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25215058},
+  url       = {https://doi.org/10.5281/zenodo.25215058},
+  note      = {63 explicit pure distance-5/6/7 binary stabilizer codes verified 63/63 with Girard's certify\_distance.py and Lean 4}
 }
 ```
